@@ -1,0 +1,85 @@
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Subdomain Free</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Asset font (punyamu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Asset&display=swap" rel="stylesheet">
+
+  <!-- Material Symbols Rounded -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,200..700,0..1,-50..200&display=swap" rel="stylesheet">
+
+  <style>
+    .font-asset{ font-family: "Asset", serif; }
+    .msr{
+      font-family: "Material Symbols Rounded";
+      font-variation-settings: "FILL" 1, "wght" 650, "GRAD" 0, "opsz" 24;
+      line-height: 1;
+      display:inline-flex;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-zinc-950 text-white">
+  <main class="max-w-xl mx-auto p-6">
+    <header class="flex items-center justify-between">
+      <h1 class="font-asset text-2xl tracking-wide text-emerald-400">Panel Subdomain Free</h1>
+      <span class="text-white/60 text-sm">Cloudflare</span>
+    </header>
+
+    <section class="mt-6 rounded-3xl border border-white/10 bg-white/5 p-6">
+      <p class="text-white/60 text-sm flex items-center gap-2">
+        <span class="msr text-emerald-400">dns</span>
+        Create DNS record (A / CNAME)
+      </p>
+
+      <form id="form" class="mt-4 grid gap-3">
+        <div>
+          <label class="text-sm text-white/70">Subdomain</label>
+          <div class="mt-1 flex gap-2">
+            <input id="subdomain" class="w-full rounded-2xl bg-black/40 border border-white/10 px-4 py-3 outline-none focus:border-emerald-400/50"
+              placeholder="contoh: infohostku" required />
+          </div>
+          <p class="text-xs text-white/40 mt-1">Huruf/kode: a-z 0-9 dan dash (-). Tanpa spasi.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm text-white/70">Type</label>
+            <select id="type"
+              class="mt-1 w-full rounded-2xl bg-black/40 border border-white/10 px-4 py-3 outline-none focus:border-emerald-400/50">
+              <option value="A">A</option>
+              <option value="CNAME">CNAME</option>
+            </select>
+          </div>
+
+          <div class="flex items-end gap-3">
+            <label class="flex items-center gap-2 text-sm text-white/70 select-none">
+              <input id="proxied" type="checkbox" class="h-4 w-4 accent-emerald-400" />
+              Proxied
+            </label>
+          </div>
+        </div>
+        <div>
+          <label class="text-sm text-white/70">
+            Content
+          </label>
+          <input id="content" class="mt-1 w-full rounded-2xl bg-black/40 border border-white/10 px-4 py-3 outline-none focus:border-emerald-400/50" placeholder="A: 1.2.3.4 | CNAME: target.domain.com" required> 
+        </div>
+        <button id="submit" type="submit" class="mt-2 inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 px-5 py-3 font-extralight hover:bg-emerald-400/15 transition">
+          Create Subdomain
+        </button>
+        <pre id="out" class="hidden whitespace-pre-wrap rounded-2xl border border-white/10 bg-black/40 p-4 text-sm text-white/80"></pre>
+      </form>
+    </section>
+  </main>
+  <script src="./public/app.js"></script>
+</body>
+</html>
